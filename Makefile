@@ -4,7 +4,7 @@ CPPFLAGS := -I. -DDEBUG_MODE
 
 BUILD    := build
 
-SRC      := 
+SRC      := matrix/matrix.cpp
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
 
@@ -13,7 +13,7 @@ APPS     := $(patsubst apps/%.cpp,$(BUILD)/apps/%,$(wildcard apps/*.cpp))
 TESTS    := $(patsubst tests/%.cpp,$(BUILD)/tests/%,$(wildcard tests/*.cpp))
 
 all: $(OBJ) $(APPS)
-	@echo "Project Compiled !"
+	@echo "Build complete."
 
 $(BUILD)/%.o: %.cpp
 	@mkdir -p $(@D)
@@ -33,7 +33,7 @@ test: $(TESTS)
 
 clean:
 	@rm -rf $(BUILD)
-	@echo "Binarys Deleted"
+	@echo "Build directory removed."
 
 -include $(DEP) $(addsuffix .d,$(APPS) $(TESTS))
 
