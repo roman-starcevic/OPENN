@@ -5,6 +5,7 @@ CPPFLAGS := -I. -DDEBUG_MODE
 BUILD    := build
 
 SRC      := matrix/matrix.cpp \
+			matrix/operations.cpp \
 			loss/loss.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)

@@ -69,3 +69,15 @@ class matrix
 		size_t			size_bytes(void)			const
 		{	return (size_floats() * sizeof(float));	}
 };
+
+/* memory */
+void	mat_copy(matrix& dst, const matrix& src);
+
+/* operations */
+void	mat_mul(const matrix& a, const matrix& b, matrix& out);
+void	mat_add_row_vec(matrix& src_mat, const matrix& vec);
+void	mat_add_col_vec(matrix& src_mat, const matrix& vec);
+void	mat_row_sum(const matrix& src_mat, matrix& dst_vec);
+void	mat_col_sum(const matrix& src_mat, matrix& dst_vec);
+
+// void mat_sgd_update(mat grad, mat output, float learning rate)
