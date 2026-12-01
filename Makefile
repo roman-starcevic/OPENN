@@ -1,12 +1,13 @@
 CXX      := c++
-CXXFLAGS := -std=c++98 -Wall -Wextra -Werror -g
+CXXFLAGS := -std=c++98 -Wall -Wextra -Werror -g # -O3 -fopt-info-vec-optimized -fopt-info-vec-missed
 CPPFLAGS := -I. -DDEBUG_MODE
 
 BUILD    := build
 
 SRC      := matrix/matrix.cpp \
 			matrix/operations.cpp \
-			loss/loss.cpp
+			loss/loss.cpp \
+			activation/activation.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
