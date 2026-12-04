@@ -7,7 +7,9 @@ BUILD    := build
 SRC      := matrix/matrix.cpp \
 			matrix/operations.cpp \
 			loss/loss.cpp \
-			activation/activation.cpp
+			activation/activation.cpp \
+			spec/spec.cpp \
+			memory/memory.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
