@@ -54,7 +54,7 @@ int main(void)
 	for (size_t act = 0; act < MAX_ACT; act++)
 	{
 		const s_activation_ops ops =
-			resolve_activation(static_cast<e_activation>(act));
+			activation::resolve_activation(static_cast<e_activation>(act));
 
 		// test both row-major and column-major layouts
 		for (size_t layout = 0; layout < 2; layout++)
@@ -120,7 +120,7 @@ int main(void)
 	float extreme[] = {-1000.0f, 1000.0f};
 	matrix S(extreme, 1, 2);
 
-	sigmoid(S);
+	activation::sigmoid(S);
 
 	assert(extreme[0] == 0.0f);
 	assert(extreme[1] == 1.0f);

@@ -39,7 +39,7 @@
 */
 
 #ifdef DEBUG_MODE
-	static bool mat_compatible(const matrix& a, const matrix& b)
+	static bool	mat_compatible(const matrix& a, const matrix& b)
 	{
 		if (a.empty() || b.empty())
 			return (false);
@@ -56,7 +56,7 @@
 
 	will set to 0 any value inferior to zero
 */
-void				relu(matrix& Z)
+void	activation::relu(matrix& Z)
 {
 	#ifdef DEBUG_MODE
 		if (Z.empty())
@@ -76,7 +76,7 @@ void				relu(matrix& Z)
 	}
 }
 
-void				relu_derivative_hadamard(matrix& dZ, const matrix& A)
+void	activation::relu_derivative_hadamard(matrix& dZ, const matrix& A)
 {
 	#ifdef DEBUG_MODE
 		if (!mat_compatible(dZ, A))
@@ -101,7 +101,7 @@ void				relu_derivative_hadamard(matrix& dZ, const matrix& A)
 	will multiply all the value inferior than 0.0f
 	by ALPHA (default to 0.1f)
 */
-void				leaky_relu(matrix& Z)
+void	activation::leaky_relu(matrix& Z)
 {
 	#ifdef DEBUG_MODE
 		if (Z.empty())
@@ -120,7 +120,7 @@ void				leaky_relu(matrix& Z)
 	}
 }
 
-void				leaky_relu_derivative_hadamard(matrix& dZ, const matrix& A)
+void	activation::leaky_relu_derivative_hadamard(matrix& dZ, const matrix& A)
 {
 	#ifdef DEBUG_MODE
 		if (!mat_compatible(dZ, A))
@@ -144,7 +144,7 @@ void				leaky_relu_derivative_hadamard(matrix& dZ, const matrix& A)
 	note for later:
 		lets also implement this function from scratch when we can
 */
-void				tanh(matrix& Z)
+void	activation::tanh(matrix& Z)
 {
 	#ifdef DEBUG_MODE
 		if (Z.empty())
@@ -158,7 +158,7 @@ void				tanh(matrix& Z)
 		data[i] = std::tanh(data[i]);
 }
 
-void				tanh_derivative_hadamard(matrix& dZ, const matrix& A)
+void	activation::tanh_derivative_hadamard(matrix& dZ, const matrix& A)
 {
 	#ifdef DEBUG_MODE
 		if (!mat_compatible(dZ, A))
@@ -187,7 +187,7 @@ void				tanh_derivative_hadamard(matrix& dZ, const matrix& A)
 
 	both branches keep the exp argument non-positive to prevent exp overflow
 */
-void				sigmoid(matrix& Z)
+void	activation::sigmoid(matrix& Z)
 {
 	#ifdef DEBUG_MODE
 		if (Z.empty())
@@ -211,7 +211,7 @@ void				sigmoid(matrix& Z)
 	}
 }
 
-void				sigmoid_derivative_hadamard(matrix& dZ, const matrix& A)
+void	activation::sigmoid_derivative_hadamard(matrix& dZ, const matrix& A)
 {
 	#ifdef DEBUG_MODE
 		if (!mat_compatible(dZ, A))
@@ -232,7 +232,7 @@ void				sigmoid_derivative_hadamard(matrix& dZ, const matrix& A)
 /*
 	Solver for parsed config
 */
-s_activation_ops	resolve_activation(e_activation type)
+s_activation_ops	activation::resolve_activation(e_activation type)
 {
 	static const s_activation_ops lut_act[MAX_ACT] = {
 		{relu,			relu_derivative_hadamard},
@@ -242,6 +242,6 @@ s_activation_ops	resolve_activation(e_activation type)
 
 	if (type < 0 || type >= MAX_ACT)
 			throw std::invalid_argument("mlp: unsupported activation");
-
+		
 	return (lut_act[type]);
 }

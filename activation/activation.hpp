@@ -29,14 +29,24 @@ struct	s_activation_ops
 	t_activation_derivative	backward;
 };
 
-s_activation_ops	resolve_activation(e_activation type);
+/*
+	non-instanciable class, used for avoiding
+	conflict with std::tanh and other math functions
+*/
+class activation
+{
+	private:
+		activation(void);
 
-/* activation func */
-void				relu(matrix& Z);
-void				relu_derivative_hadamard(matrix& dZ, const matrix& A);
-void				leaky_relu(matrix& Z);
-void				leaky_relu_derivative_hadamard(matrix& dZ, const matrix& A);
-void				tanh(matrix& Z);
-void				tanh_derivative_hadamard(matrix& dZ, const matrix& A);
-void				sigmoid(matrix& Z);
-void				sigmoid_derivative_hadamard(matrix& dZ, const matrix& A);
+	public:
+		static s_activation_ops	resolve_activation(e_activation type);
+
+		static void	relu(matrix& Z);
+		static void	relu_derivative_hadamard(matrix& dZ, const matrix& A);
+		static void	leaky_relu(matrix& Z);
+		static void	leaky_relu_derivative_hadamard(matrix& dZ, const matrix& A);
+		static void	tanh(matrix& Z);
+		static void	tanh_derivative_hadamard(matrix& dZ, const matrix& A);
+		static void	sigmoid(matrix& Z);
+		static void	sigmoid_derivative_hadamard(matrix& dZ, const matrix& A);
+};
