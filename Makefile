@@ -12,7 +12,8 @@ SRC      := matrix/matrix.cpp \
 			memory/memory.cpp \
 			initialization/initialization.cpp \
 			minitensor/minitensor.cpp \
-			minitensor/minitensor_io.cpp
+			minitensor/minitensor_io.cpp \
+			workspace/workspace.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
