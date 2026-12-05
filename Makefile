@@ -9,7 +9,8 @@ SRC      := matrix/matrix.cpp \
 			loss/loss.cpp \
 			activation/activation.cpp \
 			spec/spec.cpp \
-			memory/memory.cpp
+			memory/memory.cpp \
+			initialization/initialization.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
