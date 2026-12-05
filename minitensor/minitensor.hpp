@@ -13,11 +13,6 @@
 
 #define MT_HEADER_SIZE	128
 
-// MT_INFER is Read Only
-// MT_TRAIN is Read/Write
-enum e_minitensor_mode
-{	MT_INFER, MT_TRAIN	};
-
 void create_minitensor(const char *path, const s_model_spec& spec);
 
 class minitensor
@@ -27,10 +22,9 @@ class minitensor
 		size_t				file_size_;
 		s_model_spec		spec_;
 		s_parameters_layout	layout_;
-		e_minitensor_mode	mode_;
 
 	public:
-		minitensor(const char *path, e_minitensor_mode mode);
+		minitensor(const char *path);
 		~minitensor(void);
 		
 		void	save(const char *destination)	const;
@@ -50,12 +44,8 @@ class minitensor
 		const uint8_t	*data_ui8(void)			const
 		{	return (addr_ + MT_HEADER_SIZE);	}
 
-		uint8_t	*writable_data(void)
-		{
-			if (mode_ != MT_TRAIN)
-				throw std::logic_error("minitensor: read-only mapping");
-			return (addr_ + MT_HEADER_SIZE);
-		}
+		uint8_t			*data_ui8(void)
+		{	return (addr_ + MT_HEADER_SIZE);	}
 
 	private:
 		/*	forbidden */

@@ -15,11 +15,11 @@ void minitensor::save(const char *destination_path) const
 	write_file(destination_path, spec_, data_ui8(), layout_.byte_size);
 }
 
-minitensor::minitensor(const char *path, e_minitensor_mode mode)
-:	addr_(NULL), file_size_(0), spec_(), layout_(), mode_(mode)
+minitensor::minitensor(const char *path)
+:	addr_(NULL), file_size_(0), spec_(), layout_()
 {
-	if (!path || !path[0] || (mode != MT_INFER && mode != MT_TRAIN))
-		throw std::invalid_argument("minitensor: invalid path or mode");
+	if (!path || !path[0])
+		throw std::invalid_argument("minitensor: invalid path");
 	
 	validate_platform();
 
@@ -47,11 +47,7 @@ minitensor::minitensor(const char *path, e_minitensor_mode mode)
 		if ((uintmax_t)st.st_size != (uintmax_t)size)
 			throw std::runtime_error("minitensor: invalid file size");
 
-		int prot = PROT_READ;
-		if (mode == MT_TRAIN)
-			prot |= PROT_WRITE;
-
-		mapping = mmap(NULL, size, prot, MAP_PRIVATE, fd, 0);
+		mapping = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
 		if (mapping == MAP_FAILED)
 			throw std::bad_alloc();
 
