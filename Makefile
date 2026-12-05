@@ -20,6 +20,7 @@ OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
 
 #			$(patsubst PATTERN, REPLACEMENT, TEXT)
+EXAMPLES := $(patsubst examples/%.cpp,$(BUILD)/examples/%,$(wildcard examples/*.cpp))
 APPS     := $(patsubst apps/%.cpp,$(BUILD)/apps/%,$(wildcard apps/*.cpp))
 TESTS    := $(patsubst tests/%.cpp,$(BUILD)/tests/%,$(wildcard tests/*.cpp))
 
@@ -30,11 +31,17 @@ $(BUILD)/%.o: %.cpp
 	@mkdir -p $(@D)
 	@$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
+$(BUILD)/examples/%: $(BUILD)/examples/%.o $(OBJ)
+	@$(CXX) $^ -o $@
+
 $(BUILD)/apps/%: $(BUILD)/apps/%.o $(OBJ)
 	@$(CXX) $^ -o $@
 
 $(BUILD)/tests/%: $(BUILD)/tests/%.o $(OBJ)
 	@$(CXX) $^ -o $@
+
+examples: $(EXAMPLES)
+	@echo "Examples built."
 
 test: $(TESTS)
 	@set -e; for t in $(TESTS); do \
@@ -46,7 +53,7 @@ clean:
 	@rm -rf $(BUILD)
 	@echo "Build directory removed."
 
--include $(DEP) $(addsuffix .d,$(APPS) $(TESTS))
+-include $(DEP) $(addsuffix .d,$(APPS) $(TESTS) $(EXAMPLES))
 
 .SECONDARY:
-.PHONY: all test clean
+.PHONY: all test clean examples
