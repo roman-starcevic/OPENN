@@ -14,12 +14,6 @@
 	https://en.wikipedia.org/wiki/Permuted_congruential_generator
 */
 
-/*
-	future implementation:
-
-	bring integer span for shuffle dataset for epochs gen
-*/
-
 class rng
 {
 	private:
@@ -66,4 +60,23 @@ class rng
 			// x = lower + u * (upper - lower)
 			return (lower_bound + u * (upper_bound - lower_bound));
 		}
+
+		uint32_t	uniform_u32(uint32_t bound)
+		{
+			// keep in prod no modulo per 0
+			if (!bound)
+				throw std::logic_error("rng::uniform_u32: bound can not be 0, modulo by zero is UB");
+
+			// to avoid modulo bias we exploit a "rejection sampling" method
+			const uint32_t	reject_threshold = (uint32_t)(-bound) % bound;
+
+			while (1)
+			{
+				const uint32_t	value = gen_u32();
+
+				if (value >= reject_threshold)
+					return (value % bound);
+			}
+		}
+
 };
