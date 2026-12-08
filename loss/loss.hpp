@@ -6,3 +6,4 @@
 #include <cmath>
 
 double  loss(matrix& logits, matrix& dZf, const uint8_t *labels);
+double	loss_infer(const matrix& logits, const uint8_t *labels);

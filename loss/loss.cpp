@@ -145,3 +145,55 @@ double  loss(matrix& logits, matrix& dZf, const uint8_t *labels)
 	// total_loss / B
 	return (total_loss * inv_B);
 }
+
+/*
+	same numerically stable catagorical cross entropy (CCE)
+	but without gradient calculation
+
+	ret avg loss for batch
+*/
+double	loss_infer(const matrix& logits, const uint8_t *labels)
+{
+	const size_t	B = logits.get_row(); // batch
+	const size_t	N = logits.get_col(); // sample
+
+	#ifdef DEBUG_MODE
+		if (!B || !N || N > MAX_COLS || !labels || !logits.get_data())
+			throw std::runtime_error("loss_infer(): bad mat shape");
+	#endif
+
+	double			total_loss = 0.0;
+
+	for (size_t r = 0; r < B; r++)
+	{
+		const uint8_t	label = labels[r];
+
+		#ifdef DEBUG_MODE
+			if (label >= N)
+				throw std::runtime_error("loss_infer(): invalid label");
+		#endif
+
+		/*
+			compute max logit (once per sample)
+		*/
+		double			max = logits.at(r, 0);
+
+		for (size_t c = 1; c < N; c++)
+		{
+			if (max < logits.at(r, c))
+				max = logits.at(r, c);
+		}
+
+		/*
+			compute the exp_sum
+		*/
+		double			exp_sum = 0.0;
+
+		for (size_t c = 0; c < N; c++)
+			exp_sum += std::exp((double)logits.at(r, c) - max);
+
+		total_loss += (max - logits.at(r, label)) + std::log(exp_sum);
+	}
+
+	return (total_loss / B);
+}
