@@ -18,7 +18,8 @@ SRC      := matrix/matrix.cpp \
 			mlp/mlp.cpp \
 			dataset/dataset.cpp \
 			loader/loader.cpp \
-			metrics/metrics.cpp
+			metrics/metrics.cpp \
+			trainer/trainer.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
