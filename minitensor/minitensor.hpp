@@ -7,6 +7,8 @@
 #include <errno.h>
 #include <sys/stat.h>
 #include <sys/mman.h>
+#include <cstring>
+#include <new>
 
 #include "../spec/spec.hpp"
 #include "../memory/memory.hpp"
@@ -25,6 +27,7 @@ class minitensor
 
 	public:
 		minitensor(const char *path);
+		explicit minitensor(const s_model_spec& spec);
 		~minitensor(void);
 		
 		void	save(const char *destination)	const;

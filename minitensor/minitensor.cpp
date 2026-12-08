@@ -76,5 +76,36 @@ minitensor::minitensor(const char *path)
 	}
 }
 
+// same layout as the other constructor without creating a file on disk
+// will be usefull to estimate the hardware cost, without running an experiment
+minitensor::minitensor(const s_model_spec& spec)
+: addr_(NULL), file_size_(0), spec_(), layout_()
+{
+	validate_platform();
+	layout_ = compute_parameters_layout(spec);
+	file_size_ = checked_file_size(layout_.byte_size);
+
+	s_minitensor_hdr hdr = {};
+	hdr.spec.input_size = spec.input_size;
+	hdr.spec.output_size = spec.output_size;
+	hdr.spec.n_hidden = spec.n_hidden;
+	
+	for (size_t i = 0; i < spec.n_hidden; ++i)
+		hdr.spec.hidden[i] = spec.hidden[i];
+	
+	validate_header(hdr);
+
+	void	*mapping = mmap(NULL, file_size_, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if (mapping == MAP_FAILED)
+		throw std::bad_alloc();
+
+	addr_ = static_cast<uint8_t*>(mapping);
+	spec_ = hdr.spec;
+
+	std::memcpy(addr_, &hdr, sizeof(hdr));
+	// anonymous mappings are zero filled by OS, no need to init the rest
+}
+
+
 minitensor::~minitensor(void)
 {	munmap(addr_, file_size_);	}
