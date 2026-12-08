@@ -1,10 +1,11 @@
 CXX      := c++
-CXXFLAGS := -std=c++98 -Wall -Wextra -Werror -g # -O3 -fopt-info-vec-optimized -fopt-info-vec-missed
-CPPFLAGS := -I. -DDEBUG_MODE
+CXXFLAGS := -std=c++98 -Wall -Wextra -Werror -O3 -march=native -flto -g -fassociative-math -fno-signed-zeros -fno-trapping-math # -fopt-info-vec-optimized -fopt-info-vec-missed
+CPPFLAGS := -I. -DPROFILE_MATMUL -DDEBUG_MODE
 
 BUILD    := build
 
 SRC      := matrix/matrix.cpp \
+			matrix/matmul.cpp \
 			matrix/operations.cpp \
 			loss/loss.cpp \
 			activation/activation.cpp \
@@ -14,7 +15,9 @@ SRC      := matrix/matrix.cpp \
 			minitensor/minitensor.cpp \
 			minitensor/minitensor_io.cpp \
 			workspace/workspace.cpp \
-			mlp/mlp.cpp
+			mlp/mlp.cpp \
+			dataset/dataset.cpp \
+			loader/loader.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
