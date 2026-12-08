@@ -19,7 +19,8 @@ SRC      := matrix/matrix.cpp \
 			dataset/dataset.cpp \
 			loader/loader.cpp \
 			metrics/metrics.cpp \
-			trainer/trainer.cpp
+			trainer/trainer.cpp \
+			inferer/inferer.cpp
 	
 OBJ      := $(SRC:%.cpp=$(BUILD)/%.o)
 DEP      := $(OBJ:.o=.d)
